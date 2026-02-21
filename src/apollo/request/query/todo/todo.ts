@@ -1,14 +1,5 @@
 import { gql } from '@apollo/client';
 
-export interface PreviewTodo {
-  id: number;
-  title: string;
-  completed: boolean;
-  description: string;
-}
-export interface ResponsePreviewTodo {
-  previewTodos: PreviewTodo[];
-}
 export const PREVIEW_TODOS = gql`
   query PREVIEW_TODOS {
     previewTodos: allTodos {
@@ -16,6 +7,24 @@ export const PREVIEW_TODOS = gql`
       title
       completed
       description
+      userId
+    }
+    userWithTodo: allUsers(filter: { todos: [] }) {
+      id
+      name
+      todos
+    }
+  }
+`;
+
+export const VIEW_TODO = gql`
+  query VIEW_TODO($id: Int!) {
+    todo: todo(id: $id) {
+      id
+      title
+      completed
+      description
+      userId
     }
   }
 `;

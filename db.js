@@ -48,7 +48,7 @@ module.exports = {
       title: 'Deploy the API',
       description: 'Deploy the GraphQL API to production',
       completed: false,
-      userId: 3,
+      userId: 1,
       comments: [],
     },
     {
@@ -56,7 +56,7 @@ module.exports = {
       title: 'Integrate with other services',
       description: 'Integrate with other services like databases',
       completed: true,
-      userId: 4,
+      userId: 3,
       comments: [],
     },
     {
@@ -64,8 +64,7 @@ module.exports = {
       title: 'Monitor and maintain the API',
       description: 'Monitor and maintain the GraphQL API',
       completed: false,
-      userId: 5,
-      comments: [],
+      userId: 4,
     },
   ],
   users: [
@@ -75,6 +74,7 @@ module.exports = {
       email: 'john@example.com',
       password: 'password123',
       role: 'admin',
+      todos: [1, 3],
     },
     {
       id: 2,
@@ -82,6 +82,7 @@ module.exports = {
       email: 'jane@example.com',
       password: 'password456',
       role: 'user',
+      todos: [2],
     },
     {
       id: 3,
@@ -89,6 +90,7 @@ module.exports = {
       email: 'bob@example.com',
       password: 'password789',
       role: 'user',
+      todos: [4],
     },
     {
       id: 4,
@@ -96,6 +98,7 @@ module.exports = {
       email: 'alice@example.com',
       password: 'password101112',
       role: 'user',
+      todos: [5],
     },
     {
       id: 5,

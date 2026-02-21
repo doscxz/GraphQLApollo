@@ -1,6 +1,7 @@
 import { query } from '@/apollo/client/client';
 import MainPage from '../src/pagete/main/MainPage';
-import { PREVIEW_TODOS, ResponsePreviewTodo } from '@/apollo/request/query/todo/todo';
+import { PREVIEW_TODOS } from '@/apollo/request/query/todo/todo';
+import { ResponsePreviewTodo } from '@/apollo/request/query/todo/type';
 
 const Page = async () => {
   let response;
@@ -19,9 +20,11 @@ const Page = async () => {
 
   const loadingPreviewTodos = !response && !errorRes;
   const previewTodos = response?.previewTodos;
+  const previewUser = response?.userWithTodo;
 
   return (
     <MainPage
+      previewUser={previewUser}
       loadingPreviewTodos={loadingPreviewTodos}
       previewTodos={previewTodos}
       errorPreviewTodos={!!errorRes}

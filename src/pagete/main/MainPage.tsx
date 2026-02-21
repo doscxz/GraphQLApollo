@@ -1,21 +1,25 @@
-import { PreviewTodo } from '@/apollo/request/query/todo/todo';
+import { PreviewTodo, UserWithTodos } from '@/apollo/request/query/todo/type';
 import { TodoList } from '@/components/todoList/TodoList';
-import { Box, Container, HStack } from '@chakra-ui/react';
+import { Container } from '@chakra-ui/react';
 import { FC } from 'react';
 
 interface Props {
   loadingPreviewTodos: boolean;
   previewTodos?: PreviewTodo[];
   errorPreviewTodos: boolean;
+  previewUser?: UserWithTodos[];
 }
 
-const MainPage: FC<Props> = ({ previewTodos }) => {
-  if (!previewTodos) {
+const MainPage: FC<Props> = ({ previewTodos, previewUser }) => {
+  if (!previewTodos || !previewUser) {
     return;
   }
   return (
     <Container>
-      <TodoList previewTodos={previewTodos}></TodoList>
+      <TodoList
+        previewUser={previewUser}
+        previewTodos={previewTodos}
+      ></TodoList>
     </Container>
   );
 };

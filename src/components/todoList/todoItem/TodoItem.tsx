@@ -1,23 +1,13 @@
-import { PreviewTodo } from '@/apollo/request/query/todo/todo';
-import {
-  Badge,
-  Box,
-  Button,
-  CardBody,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardRoot,
-  Heading,
-  Skeleton,
-} from '@chakra-ui/react';
+import { PreviewTodo, UserWithTodos } from '@/apollo/request/query/todo/type';
+import { Badge, Box, Button, CardBody, CardDescription, CardFooter, CardRoot, Heading } from '@chakra-ui/react';
 import { FC } from 'react';
 
 interface Props {
   todo: PreviewTodo;
+  auhtorTodo?: UserWithTodos;
 }
 
-export const TodoItem: FC<Props> = ({ todo }) => {
+export const TodoItem: FC<Props> = ({ todo, auhtorTodo }) => {
   const { title, description } = todo;
   return (
     <CardRoot
@@ -29,15 +19,10 @@ export const TodoItem: FC<Props> = ({ todo }) => {
         <CardDescription>{description}</CardDescription>
       </CardBody>
       <CardFooter justifyContent={'space-between'}>
-        <Badge>Автор</Badge>
-        <Skeleton
-          w={20}
-          h={5}
-        />
-        <Skeleton height="5" />
+        {auhtorTodo && <Badge>{auhtorTodo.name}</Badge>}
+
         <Box>
           <Button variant="outline">View</Button>
-          <Button>Join</Button>
         </Box>
       </CardFooter>
     </CardRoot>
