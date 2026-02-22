@@ -49,7 +49,6 @@ module.exports = {
       description: 'Deploy the GraphQL API to production',
       completed: false,
       userId: 1,
-      comments: [],
     },
     {
       id: 4,
@@ -57,7 +56,6 @@ module.exports = {
       description: 'Integrate with other services like databases',
       completed: true,
       userId: 3,
-      comments: [],
     },
     {
       id: 5,

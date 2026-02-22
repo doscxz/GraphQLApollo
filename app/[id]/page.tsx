@@ -1,4 +1,7 @@
 import { query } from '@/apollo/client/client';
+import { VIEW_TODO } from '@/apollo/request/query/todo/todo';
+import { ResponseViewTodo, ViewTodo } from '@/apollo/request/query/todo/type';
+import { Todo } from '@/components/Todo/Todo';
 import { notFound } from 'next/navigation';
 import { FC } from 'react';
 
@@ -8,20 +11,32 @@ interface Props {
 
 const Page: FC<Props> = async ({ params }) => {
   let ID: number;
+  let data: ViewTodo;
   try {
     const { id } = await params;
     if (Number.isNaN(+id)) {
       throw new TypeError('not a number');
     }
-    const { data, error } = await query<>({
-      query: ,
-    });
     ID = Number(id);
+    console.log(id);
+
+    const { data: responseData, error } = await query<ResponseViewTodo>({
+      query: VIEW_TODO,
+      variables: {
+        id: ID,
+      },
+    });
+
+    if (!responseData || error?.message) {
+      throw new Error(error?.message);
+    }
+
+    data = responseData.viewTodo;
   } catch (error) {
+    console.log(error);
     notFound();
   }
-
-  return <div>{ID}</div>;
+  return <Todo todo={data} />;
 };
 
 export default Page;
