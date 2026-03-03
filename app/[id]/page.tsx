@@ -2,6 +2,7 @@ import { query } from '@/apollo/client/client';
 import { VIEW_TODO } from '@/apollo/request/query/todo/todo';
 import { ResponseViewTodo, ViewTodo } from '@/apollo/request/query/todo/type';
 import { Todo } from '@/components/Todo/Todo';
+import { ApolloLink } from '@apollo/client';
 import { notFound } from 'next/navigation';
 import { FC } from 'react';
 
@@ -18,7 +19,6 @@ const Page: FC<Props> = async ({ params }) => {
       throw new TypeError('not a number');
     }
     ID = Number(id);
-    console.log(id);
 
     const { data: responseData, error } = await query<ResponseViewTodo>({
       query: VIEW_TODO,

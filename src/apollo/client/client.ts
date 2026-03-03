@@ -1,5 +1,7 @@
+import { ApolloLink } from '@apollo/client';
 import { HttpLink } from '@apollo/client';
 import { registerApolloClient, ApolloClient, InMemoryCache } from '@apollo/client-integration-nextjs';
+import { loggerLink } from '../link/link';
 
 export const makeClient = () => {
   const httpLink = new HttpLink({
@@ -10,10 +12,11 @@ export const makeClient = () => {
       // Note: This doesn't work with `export const dynamic = "force-static"`
     },
   });
+  const link = ApolloLink.from([loggerLink, httpLink]);
 
   return new ApolloClient({
     cache: new InMemoryCache(),
-    link: httpLink,
+    link: link,
   });
 };
 

@@ -33,7 +33,6 @@ export const InputBox: FC<Props> = ({ todoId, handleRefetchTodo, comments = [] }
     handleRefetchTodo();
   };
 
-  console.log(data);
   return (
     <Box
       display={'flex'}
